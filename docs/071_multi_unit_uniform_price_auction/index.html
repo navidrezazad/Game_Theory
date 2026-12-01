@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-US" class="transparentSkybridgeBackground desktopSkybridge dark" data-codex-window-type="browser" data-chat-theme="default" data-app-block-surface="inline" data-app-block-style-mode="default" style="background-color: var(--main-surface-primary, #212121); color-scheme: dark; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --corner-shape: round; --control-spacing: 12px; --cursor-interaction: pointer; --font-mono: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, menlo, consolas, &quot;Liberation Mono&quot;, monospace; --font-sans: -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; --font-size-base: 16px; --font-weight-normal: 400; --radius: 8px; --radius-2xl: 16px; --radius-lg: 8px; --radius-md: 6px; --radius-sm: 4px; --visualize-paint-gutter: 5px; --accent: rgb(19, 52, 99); --accent-foreground: rgb(44, 103, 197); --background: rgb(14, 14, 14); --border: rgba(255, 255, 255, 0.15); --border-strong: rgba(255, 255, 255, 0.2); --card: color-mix(in oklab, rgb(237, 237, 237) 5%, transparent); --card-foreground: rgb(237, 237, 237); --destructive: rgb(226, 85, 7); --foreground: rgb(237, 237, 237); --input: rgba(255, 255, 255, 0.2); --muted: color-mix(in srgb, rgb(237, 237, 237) 10%, transparent); --muted-foreground: rgb(175, 175, 175); --popover: rgb(33, 33, 33); --popover-foreground: rgb(237, 237, 237); --primary: rgb(44, 103, 197); --primary-foreground: rgb(13, 13, 13); --ring: rgb(2, 133, 255); --secondary: rgb(48, 48, 48); --secondary-foreground: rgb(237, 237, 237); --blue: rgb(2, 133, 255); --orange: rgb(251, 106, 34); --green: rgb(4, 184, 76); --red: rgb(250, 66, 62); --purple: rgb(146, 79, 247); --yellow: rgb(255, 195, 0); --viz-series-1: rgb(44, 103, 197); --viz-series-2: #f79951; --viz-series-3: #71d689; --viz-series-4: #f28ec0; --viz-series-5: #aa90f1; --viz-series-6: #54ccc2;" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Demand reduction in a two-unit auction</title>
+<link rel="stylesheet" href="../assets/pro-visualization.css">
+</head>
+<body>
+<main>
+<div id="auction-demand-reduction">
+  <style>
+    #auction-demand-reduction { display: grid; gap: calc(var(--font-size-base) * 1); color: var(--foreground); }
+    #auction-demand-reduction .bid-list { display: grid; gap: calc(var(--font-size-base) * 0.75); }
+    #auction-demand-reduction .bid-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(var(--font-size-base) * 0.75); row-gap: calc(var(--font-size-base) * 0.25); }
+    #auction-demand-reduction .bid-label { min-width: 0; }
+    #auction-demand-reduction .bid-state { text-align: right; }
+    #auction-demand-reduction .bid-track { grid-column: 1 / -1; height: calc(var(--font-size-base) * 0.65); background: var(--muted); }
+    #auction-demand-reduction .bid-fill { height: 100%; transition: width 160ms ease; }
+    #auction-demand-reduction .ada { background: var(--viz-series-1); }
+    #auction-demand-reduction .ben { background: var(--viz-series-2); }
+    #auction-demand-reduction .bid-row[data-wins="false"] .bid-fill { opacity: 0.4; }
+    #auction-demand-reduction .result-row { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * 0.5) calc(var(--font-size-base) * 1.5); }
+    #auction-demand-reduction .control-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--font-size-base) * 0.5); }
+    @media (prefers-reduced-motion: reduce) { #auction-demand-reduction .bid-fill { transition: none; } }
+  </style>
+  <h3>How a second bid changes the outcome</h3>
+  <div class="text-small text-muted">First bids: Ada $10 · Ben $6</div>
+  <div class="viz-controls">
+    <label class="form-label" for="auction-ada-second">
+      <span class="control-label"><span>Ada's second bid</span><output id="auction-ada-value" class="tabular-nums" for="auction-ada-second">$8</output></span>
+      <input id="auction-ada-second" class="form-range" type="range" min="0" max="10" step="0.1" value="8" aria-valuetext="$8">
+    </label>
+    <label class="form-label" for="auction-ben-second">Ben's second bid
+      <select id="auction-ben-second" class="form-select">
+        <option value="2" selected="">$2 — true second value</option>
+        <option value="0">$0 — reduced bid</option>
+      </select>
+    </label>
+  </div>
+  <div class="bid-list" id="auction-bid-list" role="list" aria-label="Four bids, highest first"></div>
+  <div id="auction-results" aria-live="polite" aria-atomic="true">
+    <div class="result-row tabular-nums">
+      <span>Price per unit: <strong id="auction-price">$6</strong></span>
+      <span>Ada's net benefit: <strong id="auction-ada-net">$6</strong></span>
+      <span>Ben's net benefit: <strong id="auction-ben-net">$0</strong></span>
+    </div>
+    <div class="text-small text-muted" id="auction-allocation">Ada: 2 units · Ben: 0 units</div>
+  </div>
+  <div class="text-small text-muted">Equal bids: Ada has priority. All bars use the same $0–$10 scale.</div>
+  <script>
+    (() => {
+      const root = document.getElementById('auction-demand-reduction');
+      const adaInput = root.querySelector('#auction-ada-second');
+      const benInput = root.querySelector('#auction-ben-second');
+      const adaOutput = root.querySelector('#auction-ada-value');
+      const list = root.querySelector('#auction-bid-list');
+      const priceOutput = root.querySelector('#auction-price');
+      const adaNetOutput = root.querySelector('#auction-ada-net');
+      const benNetOutput = root.querySelector('#auction-ben-net');
+      const allocationOutput = root.querySelector('#auction-allocation');
+      const money = value => '$' + Number(value.toFixed(2)).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const rows = new Map();
+      const specs = [
+        { key: 'a1', owner: 'Ada', unit: 'first', priority: 0 },
+        { key: 'a2', owner: 'Ada', unit: 'second', priority: 1 },
+        { key: 'b1', owner: 'Ben', unit: 'first', priority: 2 },
+        { key: 'b2', owner: 'Ben', unit: 'second', priority: 3 }
+      ];
+      specs.forEach(spec => {
+        const row = document.createElement('div');
+        row.className = 'bid-row';
+        row.setAttribute('role', 'listitem');
+        const label = document.createElement('span');
+        label.className = 'bid-label tabular-nums';
+        const state = document.createElement('span');
+        state.className = 'bid-state text-small';
+        const track = document.createElement('div');
+        track.className = 'bid-track';
+        track.setAttribute('aria-hidden', 'true');
+        const fill = document.createElement('div');
+        fill.className = 'bid-fill ' + (spec.owner === 'Ada' ? 'ada' : 'ben');
+        track.append(fill);
+        row.append(label, state, track);
+        rows.set(spec.key, { row, label, state, fill });
+      });
+      function update() {
+        const values = { a1: 10, a2: Number(adaInput.value), b1: 6, b2: Number(benInput.value) };
+        const bids = specs.map(spec => ({ ...spec, value: values[spec.key] })).sort((left, right) => right.value - left.value || left.priority - right.priority);
+        const price = bids[2].value;
+        const adaUnits = bids.slice(0, 2).filter(bid => bid.owner === 'Ada').length;
+        const benUnits = 2 - adaUnits;
+        const adaTotal = [0, 10, 18][adaUnits];
+        const benTotal = [0, 6, 8][benUnits];
+        adaOutput.textContent = money(values.a2);
+        adaInput.setAttribute('aria-valuetext', money(values.a2));
+        bids.forEach((bid, rank) => {
+          const parts = rows.get(bid.key);
+          const status = rank < 2 ? 'Wins' : (rank === 2 ? 'Sets price' : 'Rejected');
+          parts.row.dataset.wins = String(rank < 2);
+          parts.label.textContent = (rank + 1) + '. ' + bid.owner + ', ' + bid.unit + ': ' + money(bid.value);
+          parts.state.textContent = status;
+          parts.row.setAttribute('aria-label', bid.owner + ', ' + bid.unit + ' bid, ' + money(bid.value) + ', rank ' + (rank + 1) + ', ' + status);
+          parts.fill.style.width = (bid.value * 10) + '%';
+          list.append(parts.row);
+        });
+        priceOutput.textContent = money(price);
+        adaNetOutput.textContent = money(adaTotal - adaUnits * price);
+        benNetOutput.textContent = money(benTotal - benUnits * price);
+        allocationOutput.textContent = 'Ada: ' + adaUnits + (adaUnits === 1 ? ' unit' : ' units') + ' · Ben: ' + benUnits + (benUnits === 1 ? ' unit' : ' units');
+      }
+      adaInput.addEventListener('input', update);
+      benInput.addEventListener('change', update);
+      update();
+    })();
+  </script>
+</div>
+</main>
+</body>
+</html>

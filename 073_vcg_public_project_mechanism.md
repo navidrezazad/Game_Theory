@@ -112,7 +112,7 @@ Payments move money between the agents and the operator. Thus, payments cancel w
 \begin{aligned}
 \sum_i u_i+\Pi_0
 &=
-\sum_i(v_i x-p_i)+\sum_i p_i-Cx\\
+\sum_i(v_i x-p_i)+\sum_i p_i-Cx\\[0pt]
 &=
 x\left(\sum_i v_i-C\right).
 \end{aligned}
@@ -147,11 +147,11 @@ The mechanism selects
 ```math
 x^*(\mathbf b)
 \in
-\operatorname*{arg\,max}_{x\in\{0,1\}}
+\mathop{\mathrm{arg}\,\mathrm{max}}\limits_{x\in\{0,1\}}
 x(S-C).
 ```
 
-The notation $\operatorname{arg\,max}$ selects a value of $x$ that gives the largest expression.
+The notation $\text{arg max}$ selects a value of $x$ that gives the largest expression.
 
 With construction at equality, the rule is
 
@@ -451,8 +451,8 @@ Then
 
 ```math
 \begin{aligned}
-u_1&=70-40=30,\\
-u_2&=40-10=30,\\
+u_1&=70-40=30,\\[0pt]
+u_2&=40-10=30,\\[0pt]
 u_3&=20-0=20.
 \end{aligned}
 ```
@@ -487,9 +487,9 @@ If $S_{-i}\lt C$, the agent faces two possible results:
 
 ```math
 \begin{array}{c|c|c}
-\text{Report}&\text{Decision}&\text{Payment}\\
+\text{Report}&\text{Decision}&\text{Payment}\\[0pt]
 \hline
-b_i\lt \tau_i&\text{No construction}&0\\
+b_i\lt \tau_i&\text{No construction}&0\\[0pt]
 b_i\ge\tau_i&\text{Construction}&\tau_i
 \end{array}
 ```
@@ -533,9 +533,9 @@ Substitute the pivot payment into utility:
 ```math
 \begin{aligned}
 u_i
-&=v_i x^*-p_i\\
+&=v_i x^*-p_i\\[0pt]
 &=v_i x^*-
-\left[H_i-(S_{-i}-C)x^*\right]\\
+\left[H_i-(S_{-i}-C)x^*\right]\\[0pt]
 &=
 (v_i+S_{-i}-C)x^*-H_i.
 \end{aligned}
@@ -562,7 +562,7 @@ When the agent reports $b_i=v_i$, the mechanism selects exactly such an $x$:
 ```math
 x^*(v_i,\mathbf b_{-i})
 \in
-\operatorname*{arg\,max}_{x\in\{0,1\}}
+\mathop{\mathrm{arg}\,\mathrm{max}}\limits_{x\in\{0,1\}}
 (v_i+S_{-i}-C)x.
 ```
 
@@ -574,7 +574,7 @@ For every alternative report $r_i$,
 \boxed{
 \begin{aligned}
 &v_i x^*(v_i,\mathbf b_{-i})
--p_i(v_i,\mathbf b_{-i})\\
+-p_i(v_i,\mathbf b_{-i})\\[0pt]
 &\qquad\ge
 v_i x^*(r_i,\mathbf b_{-i})
 -p_i(r_i,\mathbf b_{-i}).
@@ -731,8 +731,8 @@ The other payments satisfy $p_j\le b_j$. Thus,
 ```math
 \begin{aligned}
 R
-&=p_k+\sum_{j\ne k}p_j\\
-&\le C-S_{-k}+\sum_{j\ne k}b_j\\
+&=p_k+\sum_{j\ne k}p_j\\[0pt]
+&\le C-S_{-k}+\sum_{j\ne k}b_j\\[0pt]
 &=C.
 \end{aligned}
 ```
@@ -816,7 +816,7 @@ For nonnegative reports, use these steps.
    ```math
    x^*=
    \begin{cases}
-   1,&S\ge C,\\
+   1,&S\ge C,\\[0pt]
    0,&S\lt C.
    \end{cases}
    ```

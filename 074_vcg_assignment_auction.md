@@ -807,9 +807,9 @@ Choose edges with no shared endpoint. Maximize their total weight. This gives th
 
 6. **Compute that bidder’s payment.**
 
-   $
-   p_i=W_{-i}^*-\bigl(W^*-v_i(x^*)\bigr).
-   $
+```math
+p_i=W_{-i}^*-\bigl(W^*-v_i(x^*)\bigr).
+```
 
 7. **Repeat for every other winning bidder.**
 
@@ -817,11 +817,11 @@ Choose edges with no shared endpoint. Maximize their total weight. This gives th
 
 9. **Check payments and utilities.**
 
-   $
-   0\leq p_i\leq v_i(x^*),
-   \qquad
-   u_i=W^*-W_{-i}^*.
-   $
+```math
+0\leq p_i\leq v_i(x^*),
+\qquad
+u_i=W^*-W_{-i}^*.
+```
 
 This procedure needs at most
 
@@ -839,6 +839,6 @@ For each bidder, fill in this row:
 
 | Bidder | Received item | Received value | $W_{-i}^*$ | Others’ original value | Payment |
 | --- | --- | ---: | ---: | ---: | ---: |
-| $i$ | $j$ or none | $v_i(x^*)$ | Solve without $i$ | | $i$ | $j$ or none | $v_i(x^*)$ | Solve without $i$ | W^*-v_i(x^*)`$ | | $i$ | $j$ or none | $v_i(x^*)$ | Solve without $i$ | | $i$ | $j$ or none | $v_i(x^*)$ | Solve without $i$ | W^*-v_i(x^*)`$ | W_{-i}^*-W^*+v_i(x^*)`$ |
+| $i$ | $j$ or none | $v_i(x^*)$ | Solve without $i$ | $W^\ast-v_i(x^\ast)$ | $W_{-i}^\ast-W^\ast+v_i(x^\ast)$ |
 
 **The crucial operation is to remove one bidder and solve the whole assignment again.** That operation gives the externality and, therefore, the VCG payment.

@@ -17,6 +17,7 @@ A standalone bank of **170 public, classical, or semi-classical game-theory prob
 | 72 | Discriminatory / Pay-as-Bid Auction | ✅ Solved | [Read solution](072_discriminatory_pay_as_bid_auction.md) | [Source](https://chatgpt.com/c/6b0fbbe6-73f8-83e8-a3c5-152cf9949117) |
 | 73 | VCG Public-Project Mechanism | ✅ Solved | [Read solution](073_vcg_public_project_mechanism.md) | [Source](https://chatgpt.com/c/6b1c79f6-45f0-83e8-b63c-7b8403f3d12e) |
 | 74 | VCG Assignment Auction | ✅ Solved | [Read solution](074_vcg_assignment_auction.md) | [Source](https://chatgpt.com/c/6b1ce354-3648-83e8-835b-4bb0cfb30fbf) |
+| 75 | Generalized Second-Price Ad Auction | ✅ Solved | [Read solution](075_generalized_second_price_ad_auction.md) | [Source](https://chatgpt.com/c/6b1e352e-9628-83e8-89bd-feca06e125d8) |
 | 76 | Chatterjee–Samuelson Double Auction | ✅ Solved | [Read solution](076_chatterjee_samuelson_double_auction.md) · [Play mini-game](https://navidrezazad.github.io/Game_Theory/) | [Source](https://chatgpt.com/c/6af8cab1-11dc-83e8-9251-912af4886bf8) |
 | S-001 | Noisy and Silent Archer Duel | ✅ Solved | [Read solution](two_archers_noisy_and_silent_duels.md) | [Source](https://chatgpt.com/c/6af8cce7-95a4-83e8-b6cc-680821f83180) |
 | S-002 | The Spillway Alarm | ✅ Solved | [Read solution](spillway_alarm.md) | [Source](https://chatgpt.com/c/6af8ccff-f02c-83e8-aa36-bda127a3da1b) |

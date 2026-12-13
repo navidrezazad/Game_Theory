@@ -697,7 +697,7 @@ b_2^*
 \frac{\alpha_2}{\alpha_1}b_3^*.
 ```
 
-The two weights are nonnegative and sum to one. Therefore, $b_2^*$ lies between $b_3^*$ and $v_2$:
+The two weights are nonnegative and sum to one. Therefore, $b_2^\ast$ lies between $b_3^\ast$ and $v_2$:
 
 ```math
 b_3^*\le b_2^*\le v_2\le v_1=b_1^*.

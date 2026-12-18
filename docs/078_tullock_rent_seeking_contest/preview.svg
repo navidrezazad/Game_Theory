@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="418" viewBox="0 0 610 418" role="img" aria-labelledby="tullock-chart-title tullock-chart-description">
+  <title id="tullock-chart-title">Equilibrium effort as prize asymmetry increases</title>
+      <desc id="tullock-chart-description">The two prize values sum to 120. At zero asymmetry, each value is 60 and each effort is 15. Total effort decreases as asymmetry increases. Effort for the higher value reaches its maximum at one-third asymmetry. The chart stops at 99 percent asymmetry, so both prize values remain positive.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #ededed; }
+    .plot text { font-size: 12px; font-weight: 400; }
+    .plot .tick line { stroke: #262626; }
+  </style>
+  <rect width="610" height="418" fill="#000"/>
+  <text x="9" y="30" font-size="18" font-weight="600">Effort with the sum of prize values fixed at 120</text>
+  <g font-size="16">
+    <path d="M10 58 H32" stroke="#2c67c5" stroke-width="2.5"/>
+    <text x="38.6" y="64">Higher value</text>
+    <path d="M150.28 58 H172.28" stroke="#f79951" stroke-width="2.5" stroke-dasharray="6 3"/>
+    <text x="178.88" y="64">Lower value</text>
+    <path d="M285.8 58 H307.8" stroke="#71d689" stroke-width="2.5" stroke-dasharray="2 3"/>
+    <text x="314.4" y="64">Total effort</text>
+  </g>
+  <g class="plot" transform="translate(9,79)">
+    <defs><clipPath id="tullock-plot-clip"><rect x="64" y="18" width="514" height="256"></rect></clipPath></defs><rect data-chart-frame="" x="64" y="18" width="514" height="256" fill="none" stroke="#262626" stroke-width="1"></rect>
+    <g class="x-axis" transform="translate(0,274)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle">
+    <g class="tick" opacity="1" transform="translate(77.73076923076923,0)"><line stroke="currentColor" y2="6"></line>
+    <text fill="currentColor" y="9" dy="1em" text-anchor="start">0</text></g>
+    <g class="tick" opacity="1" transform="translate(176.02136752136752,0)"><line stroke="currentColor" y2="6"></line>
+    <text fill="currentColor" y="9" dy="1em">20</text></g>
+    <g class="tick" opacity="1" transform="translate(274.3119658119658,0)"><line stroke="currentColor" y2="6"></line>
+    <text fill="currentColor" y="9" dy="1em">40</text></g>
+    <g class="tick" opacity="1" transform="translate(372.6025641025641,0)"><line stroke="currentColor" y2="6"></line>
+    <text fill="currentColor" y="9" dy="1em">60</text></g>
+    <g class="tick" opacity="1" transform="translate(470.8931623931624,0)"><line stroke="currentColor" y2="6"></line>
+    <text fill="currentColor" y="9" dy="1em">80</text></g>
+    <g class="tick" opacity="1" transform="translate(564.2692307692307,0)"><line stroke="currentColor" y2="6"></line>
+    <text fill="currentColor" y="9" dy="1em" text-anchor="end">99</text></g></g>
+    <g class="y-axis" transform="translate(64,0)" fill="none" font-size="10" font-family="sans-serif" text-anchor="end">
+    <g class="tick" opacity="1" transform="translate(0,270)"><line stroke="currentColor" x2="-6"></line>
+    <text fill="currentColor" x="-9" dy="0.32em">0</text></g>
+    <g class="tick" opacity="1" transform="translate(0,230.63492063492063)"><line stroke="currentColor" x2="-6"></line>
+    <text fill="currentColor" x="-9" dy="0.32em">5</text></g>
+    <g class="tick" opacity="1" transform="translate(0,191.26984126984127)"><line stroke="currentColor" x2="-6"></line>
+    <text fill="currentColor" x="-9" dy="0.32em">10</text></g>
+    <g class="tick" opacity="1" transform="translate(0,151.90476190476193)"><line stroke="currentColor" x2="-6"></line>
+    <text fill="currentColor" x="-9" dy="0.32em">15</text></g>
+    <g class="tick" opacity="1" transform="translate(0,112.53968253968256)"><line stroke="currentColor" x2="-6"></line>
+    <text fill="currentColor" x="-9" dy="0.32em">20</text></g>
+    <g class="tick" opacity="1" transform="translate(0,73.17460317460319)"><line stroke="currentColor" x2="-6"></line>
+    <text fill="currentColor" x="-9" dy="0.32em">25</text></g>
+    <g class="tick" opacity="1" transform="translate(0,33.809523809523824)"><line stroke="currentColor" x2="-6"></line>
+    <text fill="currentColor" x="-9" dy="0.32em">30</text></g></g>
+    <g class="axis-labels">
+    <text class="axis-title" data-axis="x" x="321" y="320" text-anchor="middle">Prize asymmetry (%)</text>
+    <text class="axis-title" data-axis="y" transform="translate(16,146) rotate(-90)" text-anchor="middle">Effort (units)</text></g>
+    <g clip-path="url(#tullock-plot-clip)">
+    <path class="effort-line" data-series-path="high" fill="none" stroke="#2c67c5" stroke-width="2.5" visibility="visible" d="M77.731,151.905L97.389,147.377L116.556,143.37L134.739,139.979L152.432,137.097L169.632,134.723L187.816,132.704L204.526,131.325L221.235,130.43L236.47,130.06L253.179,130.169L268.415,130.76L284.141,131.886L299.376,133.498L314.12,135.566L321.491,136.793L329.355,138.248L344.098,141.392L350.979,143.049L358.842,145.095L366.214,147.161L373.585,149.374L380.957,151.736L387.838,154.078L394.718,156.553L402.09,159.356L409.462,162.317L416.342,165.226L423.222,168.277L430.103,171.472L436.983,174.813L443.863,178.301L451.235,182.205L457.624,185.729L464.013,189.386L471.385,193.772L478.265,198.029L484.654,202.124L492.026,207.023L498.415,211.42L505.295,216.314L511.684,221.009L518.073,225.849L524.462,230.836L531.342,236.373L538.222,242.085L545.103,247.974L551.491,253.601L557.389,258.933L564.269,265.323"></path>
+    <path class="effort-line" data-series-path="low" fill="none" stroke="#f79951" stroke-width="2.5" stroke-dasharray="6 3" visibility="visible" d="M77.731,151.905L93.949,155.926L111.15,160.444L128.35,165.192L147.517,170.717L168.65,177.046L190.274,183.723L282.175,212.968L303.799,219.723L322.474,225.419L345.081,232.085L364.739,237.628L383.415,242.631L402.581,247.458L425.679,252.802L447.303,257.275L458.115,259.3L468.436,261.092L487.603,264.032L497.432,265.333L507.752,266.54L516.598,267.441L526.427,268.29L536.256,268.975L546.085,269.491L554.44,269.791L564.269,269.976"></path>
+    <path class="effort-line" data-series-path="total" fill="none" stroke="#71d689" stroke-width="2.5" stroke-dasharray="2 3" visibility="visible" d="M77.731,33.81L93.457,34.051L108.201,34.717L123.436,35.852L138.671,37.441L153.415,39.411L168.65,41.893L183.885,44.829L199.12,48.219L214.355,52.063L229.59,56.361L244.825,61.113L260.06,66.319L275.295,71.979L291.021,78.297L305.765,84.66L321,91.682L336.726,99.406L351.47,107.087L366.214,115.193L381.449,124.016L396.684,133.293L411.919,143.024L427.154,153.209L442.389,163.847L457.624,174.94L472.368,186.107L488.094,198.487L503.821,211.351L519.056,224.274L534.291,237.652L549.034,251.029L564.269,265.3"></path>
+    <g class="peak-mark" visibility="visible"><circle cx="241.54843304843303" cy="130.03527336860668" r="3" fill="#2c67c5"></circle>
+    <text class="value-label" x="241.54843304843303" y="118.03527336860668" text-anchor="middle">Maximum 17.78</text></g></g>
+  </g>
+</svg>

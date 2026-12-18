@@ -20,6 +20,7 @@ A standalone bank of **170 public, classical, or semi-classical game-theory prob
 | 75 | Generalized Second-Price Ad Auction | ✅ Solved | [Read solution](075_generalized_second_price_ad_auction.md) | [Source](https://chatgpt.com/c/6b1e352e-9628-83e8-89bd-feca06e125d8) |
 | 76 | Chatterjee–Samuelson Double Auction | ✅ Solved | [Read solution](076_chatterjee_samuelson_double_auction.md) · [Play mini-game](https://navidrezazad.github.io/Game_Theory/) | [Source](https://chatgpt.com/c/6af8cab1-11dc-83e8-9251-912af4886bf8) |
 | 77 | Myerson–Satterthwaite Bilateral Trade | ✅ Solved | [Read solution](077_myerson_satterthwaite_bilateral_trade.md) | [Source](https://chatgpt.com/c/6b20d7d2-cdb8-83e8-bbd6-79498c23d06e) |
+| 78 | Tullock Rent-Seeking Contest | ✅ Solved | [Read solution](078_tullock_rent_seeking_contest.md) · [Explore chart](https://navidrezazad.github.io/Game_Theory/078_tullock_rent_seeking_contest/) | [Source](https://chatgpt.com/c/6b24cc77-0e68-83e8-bcd9-43eee8042cdb) |
 | S-001 | Noisy and Silent Archer Duel | ✅ Solved | [Read solution](two_archers_noisy_and_silent_duels.md) | [Source](https://chatgpt.com/c/6af8cce7-95a4-83e8-b6cc-680821f83180) |
 | S-002 | The Spillway Alarm | ✅ Solved | [Read solution](spillway_alarm.md) | [Source](https://chatgpt.com/c/6af8ccff-f02c-83e8-aa36-bda127a3da1b) |
 

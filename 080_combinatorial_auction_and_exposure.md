@@ -283,7 +283,7 @@ Bidder 1’s best response must satisfy
 ```math
 (b_A^*,b_B^*)
 \in
-\operatorname*{arg\,max}_{b_A,b_B\geq 0}
+\mathop{\mathrm{arg\,max}}\limits_{b_A,b_B\geq 0}
 U_1(b_A,b_B).
 ```
 

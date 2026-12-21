@@ -23,6 +23,7 @@ A standalone bank of **170 public, classical, or semi-classical game-theory prob
 | 78 | Tullock Rent-Seeking Contest | ✅ Solved | [Read solution](078_tullock_rent_seeking_contest.md) · [Explore chart](https://navidrezazad.github.io/Game_Theory/078_tullock_rent_seeking_contest/) | [Source](https://chatgpt.com/c/6b24cc77-0e68-83e8-bcd9-43eee8042cdb) |
 | 79 | War-of-Attrition Auction | ✅ Solved | [Read solution](079_war_of_attrition_auction.md) | [Source](https://chatgpt.com/c/6b261d58-4f60-83e8-b7cc-4aac7d5e8ab5) |
 | 80 | Combinatorial Auction and Exposure | ✅ Solved | [Read solution](080_combinatorial_auction_and_exposure.md) | [Source](https://chatgpt.com/c/6b276ecb-74f4-83e8-8b4f-92fc48ad3207) |
+| 81 | Kyle One-Period Insider-Trading Model | ✅ Solved | [Read solution](081_kyle_one_period_insider_trading_model.md) | [Source](https://chatgpt.com/c/6b28c116-306c-83e8-86c5-46a09aed41a1) |
 | S-001 | Noisy and Silent Archer Duel | ✅ Solved | [Read solution](two_archers_noisy_and_silent_duels.md) | [Source](https://chatgpt.com/c/6af8cce7-95a4-83e8-b6cc-680821f83180) |
 | S-002 | The Spillway Alarm | ✅ Solved | [Read solution](spillway_alarm.md) | [Source](https://chatgpt.com/c/6af8ccff-f02c-83e8-aa36-bda127a3da1b) |
 
